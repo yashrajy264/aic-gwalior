@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Events: Anyone can view; only authenticated admins can manage
+    match /events/{eventId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    
+    // Articles: Anyone can read; only authenticated admins can manage
+    match /articles/{articleId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    
+    // Join Requests: Anyone can apply; only authenticated admins can read/update applicants
+    match /join_requests/{requestId} {
+      allow create: if true;
+      allow read, update, delete: if request.auth != null;
+    }
+    
+    // Newsletter Subscribers: Anyone can subscribe; only authenticated admins can manage
+    match /subscribers/{subscriberId} {
+      allow create: if true;
+      allow read: if true;
+      allow delete: if request.auth != null;
+    }
+  }
+}
