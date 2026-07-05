@@ -4,22 +4,20 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { 
-  Share2, Bookmark, Check
+  ArrowLeft, Clock, Calendar, Share2, Bookmark, Check, 
+  Mic2, Brain, Code2, Lightbulb, Zap, Users, RefreshCw 
 } from "lucide-react";
-import {
-  IconlyChevronLeft, IconlyClock, IconlyCalendar,
-  IconlyBrain, IconlyCode, IconlyLightbulb, IconlyZap, IconlyUsers, IconlyRefreshCw
-} from "@/components/layout/Iconly";
 import { GlassCard } from "@/components/layout/GlassCard";
 import { fetchArticleBySlug } from "@/lib/db";
 import { Article } from "@/lib/types";
 
-const IconMap: Record<string, React.ComponentType<{ className?: string; size?: number }>> = {
-  Brain: IconlyBrain,
-  Code2: IconlyCode,
-  Lightbulb: IconlyLightbulb,
-  Zap: IconlyZap,
-  Users: IconlyUsers
+const IconMap: Record<string, React.ComponentType<{ className?: string; strokeWidth?: number }>> = {
+  Brain,
+  Mic2,
+  Code2,
+  Lightbulb,
+  Zap,
+  Users
 };
 
 const categoryLabels: Record<string, string> = {
@@ -89,7 +87,7 @@ export default function ArticleDetail() {
   if (loading) {
     return (
       <div className="relative w-full min-h-screen dot-grid flex flex-col items-center justify-center py-20 px-6">
-        <IconlyRefreshCw className="h-6 w-6 text-accent-teal animate-spin mb-4" />
+        <RefreshCw className="h-6 w-6 text-accent-teal animate-spin mb-4" />
         <span className="text-[10px] font-mono uppercase tracking-widest text-muted">Retrieving Article...</span>
       </div>
     );
@@ -107,7 +105,7 @@ export default function ArticleDetail() {
     );
   }
 
-  const IconComponent = IconMap[article.iconName] || IconlyBrain;
+  const IconComponent = IconMap[article.iconName] || Brain;
 
   return (
     <div className="relative w-full min-h-screen dot-grid">
@@ -119,7 +117,7 @@ export default function ArticleDetail() {
       <div className="max-w-4xl mx-auto relative z-10 px-6 md:px-12 pt-28 md:pt-36 pb-24">
         {/* Navigation */}
         <Link href="/learn" className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted hover:text-foreground transition-colors mb-12">
-          <IconlyChevronLeft className="h-4 w-4" />
+          <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />
           Back to Learn
         </Link>
 
@@ -130,11 +128,11 @@ export default function ArticleDetail() {
               {article.category}
             </span>
             <span className="font-mono text-xs text-muted flex items-center gap-1">
-              <IconlyCalendar className="h-3.5 w-3.5" />
+              <Calendar className="h-3.5 w-3.5" strokeWidth={1.5} />
               {article.date}
             </span>
             <span className="font-mono text-xs text-muted flex items-center gap-1">
-              <IconlyClock className="h-3.5 w-3.5" />
+              <Clock className="h-3.5 w-3.5" strokeWidth={1.5} />
               {article.readTime} min read
             </span>
           </div>
@@ -175,7 +173,7 @@ export default function ArticleDetail() {
 
         {/* Featured Image Placeholder */}
         <GlassCard interactive={false} className="rounded-2xl aspect-[21/9] mb-12 flex items-center justify-center bg-gradient-to-br from-foreground/[0.03] to-foreground/[0.06]">
-          <IconComponent className="h-16 w-16 text-muted/30" />
+          <IconComponent className="h-16 w-16 text-muted/30" strokeWidth={0.8} />
         </GlassCard>
 
         {/* Content body */}
