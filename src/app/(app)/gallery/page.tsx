@@ -2,7 +2,10 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Image as ImageIcon, MapPin, Calendar, X, Maximize2, Sparkles, Music, Users, Terminal } from "lucide-react";
+import { Image as ImageIcon, X, Maximize2, Terminal } from "lucide-react";
+import {
+  IconlyCamera, IconlyMapPin, IconlyCalendar, IconlySparkles, IconlyUsers
+} from "@/components/layout/Iconly";
 import { GlassCard } from "@/components/layout/GlassCard";
 
 interface GalleryItem {
@@ -26,7 +29,7 @@ const galleryItems: GalleryItem[] = [
     date: "August 15, 2026",
     location: "IT Park Gwalior",
     gradient: "from-accent-orange/40 via-orange-500/20 to-transparent",
-    Icon: Users,
+    Icon: IconlyUsers,
     aspectRatio: "aspect-video",
   },
   {
@@ -37,7 +40,7 @@ const galleryItems: GalleryItem[] = [
     date: "September 02, 2026",
     location: "Gwalior Fort",
     gradient: "from-accent-blue/40 via-indigo-600/20 to-transparent",
-    Icon: Sparkles,
+    Icon: IconlySparkles,
     aspectRatio: "aspect-square",
   },
   {
@@ -59,7 +62,7 @@ const galleryItems: GalleryItem[] = [
     date: "Ongoing 2026",
     location: "Central India Chapter",
     gradient: "from-foreground/10 via-foreground/5 to-transparent",
-    Icon: Sparkles,
+    Icon: IconlySparkles,
     aspectRatio: "aspect-square",
   },
   {
@@ -70,7 +73,7 @@ const galleryItems: GalleryItem[] = [
     date: "June 10, 2026",
     location: "Technical Institute Campus",
     gradient: "from-accent-orange/30 via-accent-blue/10 to-transparent",
-    Icon: Users,
+    Icon: IconlyUsers,
     aspectRatio: "aspect-[3/4]",
   },
   {
@@ -81,7 +84,7 @@ const galleryItems: GalleryItem[] = [
     date: "May 18, 2026",
     location: "Gwalior Fort",
     gradient: "from-accent-teal/30 via-accent-orange/20 to-transparent",
-    Icon: ImageIcon,
+    Icon: IconlyCamera,
     aspectRatio: "aspect-video",
   },
 ];
@@ -199,11 +202,11 @@ export default function Gallery() {
                       
                       <div className="flex items-center gap-3 text-[10px] font-sans text-muted/80 border-t border-foreground/[0.04] pt-3 mt-3">
                         <span className="flex items-center gap-1">
-                          <Calendar className="h-3 w-3 shrink-0" strokeWidth={1.5} />
+                          <IconlyCalendar className="h-3 w-3 shrink-0" />
                           {item.date}
                         </span>
                         <span className="flex items-center gap-1 ml-auto">
-                          <MapPin className="h-3 w-3 shrink-0" strokeWidth={1.5} />
+                          <IconlyMapPin className="h-3 w-3 shrink-0" />
                           {item.location}
                         </span>
                       </div>
@@ -265,11 +268,11 @@ export default function Gallery() {
 
                   <div className="flex flex-col gap-2 mt-4 pt-4 border-t border-foreground/[0.06] text-xs font-sans text-muted">
                     <div className="flex items-center gap-2">
-                      <Calendar className="h-4 w-4 text-accent-teal" strokeWidth={1.5} />
+                      <IconlyCalendar className="h-4 w-4 text-accent-teal" />
                       <span>{activeItem.date}</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <MapPin className="h-4 w-4 text-accent-teal" strokeWidth={1.5} />
+                      <IconlyMapPin className="h-4 w-4 text-accent-teal" />
                       <span>{activeItem.location}</span>
                     </div>
                   </div>

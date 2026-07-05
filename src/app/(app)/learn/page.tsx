@@ -4,22 +4,22 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
-  BookOpen, Clock, Tag, ArrowUpRight, ChevronRight,
-  Rss, Zap, Brain, Code2, Mic2, Users, Lightbulb, RefreshCw
-} from "lucide-react";
+  IconlyBookOpen, IconlyClock, IconlyTag, IconlyChevronRight,
+  IconlyRss, IconlyZap, IconlyBrain, IconlyCode, IconlyUsers, IconlyLightbulb,
+  IconlyRefreshCw
+} from "@/components/layout/Iconly";
 import { GlassCard } from "@/components/layout/GlassCard";
 import { fetchArticles, submitSubscriber } from "@/lib/db";
 import { Article } from "@/lib/types";
 
 type Category = "all" | "beginner" | "intermediate" | "advanced" | "research";
 
-const IconMap: Record<string, React.ComponentType<{ className?: string; strokeWidth?: number }>> = {
-  Brain,
-  Mic2,
-  Code2,
-  Lightbulb,
-  Zap,
-  Users
+const IconMap: Record<string, React.ComponentType<{ className?: string; size?: number }>> = {
+  Brain: IconlyBrain,
+  Code2: IconlyCode,
+  Lightbulb: IconlyLightbulb,
+  Zap: IconlyZap,
+  Users: IconlyUsers
 };
 
 const categories: { id: Category; label: string }[] = [
@@ -122,7 +122,7 @@ export default function Learn() {
         {loading ? (
           <div className="flex justify-center items-center py-32">
             <div className="flex flex-col items-center gap-3">
-              <RefreshCw className="h-6 w-6 text-accent-teal animate-spin" />
+              <IconlyRefreshCw className="h-6 w-6 text-accent-teal animate-spin" />
               <span className="text-[10px] font-mono uppercase tracking-widest text-muted">Syncing Knowledge Base...</span>
             </div>
           </div>
@@ -139,11 +139,10 @@ export default function Learn() {
                         <div className="absolute inset-0 bg-gradient-to-br from-accent-orange/30 via-accent-blue/20 to-accent-teal/30" />
                         <div className="absolute inset-0 flex items-center justify-center">
                           {(() => {
-                            const FeaturedIcon = IconMap[featured.iconName] || Brain;
+                            const FeaturedIcon = IconMap[featured.iconName] || IconlyBrain;
                             return (
                               <FeaturedIcon
                                 className="h-20 w-20 text-white/20"
-                                strokeWidth={0.8}
                               />
                             );
                           })()}
@@ -161,7 +160,7 @@ export default function Learn() {
                             {featured.category}
                           </span>
                           <span className="font-mono text-[9px] text-muted flex items-center gap-1">
-                            <Clock className="h-3 w-3" strokeWidth={1.5} />
+                            <IconlyClock className="h-3.5 w-3.5" />
                             {featured.readTime} min read
                           </span>
                         </div>
@@ -173,7 +172,7 @@ export default function Learn() {
                         </p>
                         <div className="flex items-center gap-2 text-sm font-semibold text-accent-orange group-hover:gap-3 transition-all">
                           Read Article
-                          <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.5} />
+                          <IconlyChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                         </div>
                       </div>
                     </div>
@@ -200,51 +199,89 @@ export default function Learn() {
             </FadeIn>
 
             {/* Articles Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-24">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-24">
               {grid.map((article, idx) => {
-                const Icon = IconMap[article.iconName] || Brain;
+                const Icon = IconMap[article.iconName] || IconlyBrain;
+                const isHeroCard = idx === 0;
+
                 return (
-                  <FadeIn key={article.slug} delay={idx * 0.07}>
+                  <FadeIn
+                    key={article.slug}
+                    delay={idx * 0.07}
+                    className={isHeroCard ? "lg:col-span-2 md:col-span-2" : "col-span-1"}
+                  >
                     <Link href={`/learn/${article.slug}`} className="group block h-full">
-                      <GlassCard className={`p-6 rounded-2xl h-full flex flex-col ${article.accent}`}>
-                        {/* Thumbnail */}
-                        <div className="article-thumbnail mb-5 rounded-xl">
-                          <div className="w-full h-full bg-gradient-to-br from-foreground/[0.04] to-foreground/[0.08] flex items-center justify-center" style={{ minHeight: "120px" }}>
-                            <Icon className="h-10 w-10 text-muted/40" strokeWidth={0.8} />
+                      <GlassCard className={`p-8 rounded-3xl h-full flex flex-col justify-between ${article.accent} border-none`}>
+                        {isHeroCard ? (
+                          <div className="flex flex-col md:flex-row gap-6 items-stretch h-full w-full">
+                            {/* Left details */}
+                            <div className="flex-1 flex flex-col justify-between">
+                              <div>
+                                <div className="flex items-center gap-2 mb-4">
+                                  <span className={`pill ${categoryPill[article.category]}`}>
+                                    {article.category}
+                                  </span>
+                                  <span className="font-mono text-[9px] text-muted flex items-center gap-1">
+                                    <IconlyClock className="h-3.5 w-3.5" />
+                                    {article.readTime}m read
+                                  </span>
+                                </div>
+                                <h3 className="font-display font-light text-2xl md:text-3xl tracking-tight text-foreground mb-3 leading-tight group-hover:text-accent-orange transition-colors">
+                                  {article.title}
+                                </h3>
+                                <p className="font-sans text-xs md:text-sm text-muted leading-relaxed mb-6 line-clamp-3">
+                                  {article.excerpt}
+                                </p>
+                              </div>
+                              <div className="flex items-center justify-between pt-4 border-t border-foreground/[0.06] mt-auto">
+                                <div className="flex gap-1.5 flex-wrap">
+                                  {article.tags.map((tag) => (
+                                    <span key={tag} className="pill pill-muted text-[9px]">
+                                      <IconlyTag className="h-2.5 w-2.5" />
+                                      {tag}
+                                    </span>
+                                  ))}
+                                </div>
+                                <IconlyChevronRight className="h-4 w-4 text-muted transition-transform group-hover:translate-x-1" />
+                              </div>
+                            </div>
+                            {/* Right graphic/icon block */}
+                            <div className="hidden md:flex md:w-1/3 shrink-0 rounded-2xl bg-gradient-to-br from-foreground/[0.03] to-foreground/[0.07] items-center justify-center border border-foreground/[0.04]">
+                              <Icon className="h-16 w-16 text-muted/30" />
+                            </div>
                           </div>
-                        </div>
-
-                        {/* Meta */}
-                        <div className="flex items-center gap-2 mb-3">
-                          <span className={`pill ${categoryPill[article.category]}`}>
-                            {article.category}
-                          </span>
-                          <span className="font-mono text-[9px] text-muted flex items-center gap-1 ml-auto">
-                            <Clock className="h-3 w-3" strokeWidth={1.5} />
-                            {article.readTime}m
-                          </span>
-                        </div>
-
-                        {/* Title + excerpt */}
-                        <h3 className="text-card-title font-sans text-foreground mb-2.5 grow">
-                          {article.title}
-                        </h3>
-                        <p className="font-sans text-xs text-muted leading-relaxed mb-4 line-clamp-2">
-                          {article.excerpt}
-                        </p>
-
-                        {/* Tags + CTA */}
-                        <div className="flex items-center justify-between mt-auto pt-4 border-t border-foreground/[0.06]">
-                          <div className="flex gap-1.5 flex-wrap">
-                            {article.tags.slice(0, 2).map((tag) => (
-                              <span key={tag} className="pill pill-muted text-[9px]">
-                                <Tag className="h-2 w-2" strokeWidth={1.5} />
-                                {tag}
-                              </span>
-                            ))}
+                        ) : (
+                          <div className="flex flex-col h-full justify-between">
+                            <div>
+                              <div className="flex items-center gap-2 mb-4">
+                                <span className={`pill ${categoryPill[article.category]}`}>
+                                  {article.category}
+                                </span>
+                                <span className="font-mono text-[9px] text-muted flex items-center gap-1 ml-auto">
+                                  <IconlyClock className="h-3.5 w-3.5" />
+                                  {article.readTime}m
+                                </span>
+                              </div>
+                              <h3 className="font-display font-medium text-lg text-foreground mb-2 group-hover:text-accent-orange transition-colors line-clamp-2">
+                                {article.title}
+                              </h3>
+                              <p className="font-sans text-xs text-muted leading-relaxed mb-6 line-clamp-2">
+                                {article.excerpt}
+                              </p>
+                            </div>
+                            <div className="flex items-center justify-between pt-4 border-t border-foreground/[0.06] mt-auto">
+                              <div className="flex gap-1.5 flex-wrap">
+                                {article.tags.slice(0, 2).map((tag) => (
+                                  <span key={tag} className="pill pill-muted text-[9px]">
+                                    <IconlyTag className="h-2.5 w-2.5" />
+                                    {tag}
+                                  </span>
+                                ))}
+                              </div>
+                              <IconlyChevronRight className="h-4 w-4 text-muted transition-transform group-hover:translate-x-1" />
+                            </div>
                           </div>
-                          <ChevronRight className="h-4 w-4 text-muted transition-transform group-hover:translate-x-1" strokeWidth={1.5} />
-                        </div>
+                        )}
                       </GlassCard>
                     </Link>
                   </FadeIn>
@@ -253,7 +290,7 @@ export default function Learn() {
 
               {grid.length === 0 && (
                 <div className="col-span-3 flex flex-col items-center py-20 gap-3 border border-dashed border-foreground/10 rounded-2xl">
-                  <BookOpen className="h-8 w-8 text-muted/40" strokeWidth={1} />
+                  <IconlyBookOpen className="h-8 w-8 text-muted/40" />
                   <p className="font-sans text-sm text-muted">No articles in this category yet.</p>
                 </div>
               )}
@@ -268,7 +305,7 @@ export default function Learn() {
             <div className="relative z-10 px-8 md:px-12 py-12 flex flex-col md:flex-row items-center justify-between gap-8">
               <div className="flex items-start gap-5">
                 <div className="h-12 w-12 shrink-0 rounded-2xl bg-accent-teal/10 border border-accent-teal/20 flex items-center justify-center">
-                  <Rss className="h-6 w-6 text-accent-teal" strokeWidth={1.5} />
+                  <IconlyRss className="h-6 w-6 text-accent-teal" />
                 </div>
                 <div>
                   <h3 className="font-sans text-lg font-semibold text-foreground mb-1.5">
@@ -282,7 +319,7 @@ export default function Learn() {
 
               {subscribed ? (
                 <div className="shrink-0 flex items-center gap-2 text-accent-teal font-semibold text-sm">
-                  <Zap className="h-4 w-4" strokeWidth={1.5} />
+                  <IconlyZap className="h-4 w-4" />
                   Subscribed! We&apos;ll see you Wednesday.
                 </div>
               ) : (

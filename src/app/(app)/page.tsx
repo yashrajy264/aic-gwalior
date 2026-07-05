@@ -4,9 +4,10 @@ import React, { useRef, useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, useInView } from "framer-motion";
 import {
-  ArrowUpRight, ArrowRight, Sparkles, Layers, Users, Cpu,
-  Radio, Award, BookOpen, Image as ImageIcon, ChevronRight
-} from "lucide-react";
+  IconlyArrowRight, IconlySparkles, IconlyUsers, IconlyRadio,
+  IconlyAward, IconlyBookOpen, IconlyChevronRight, IconlyCamera,
+  IconlyCode, IconlyLightbulb
+} from "@/components/layout/Iconly";
 import { GlassCard } from "@/components/layout/GlassCard";
 
 /* ── Animated counter on scroll ──────────────────────────────── */
@@ -58,21 +59,21 @@ function FadeIn({
 export default function Home() {
   const pillars = [
     {
-      icon: Cpu,
+      icon: IconlyCode,
       title: "AI Research & Builds",
       desc: "Supporting builders creating localized AI models, agents, and pipelines tailored to Indian languages and industries.",
       accentClass: "card-accent-blue",
       iconColor: "text-accent-blue",
     },
     {
-      icon: Users,
+      icon: IconlyUsers,
       title: "Immersive Networking",
       desc: "Connecting local talent with global founders, researchers, and venture funds through structured, high-signal gatherings.",
       accentClass: "card-accent-orange",
       iconColor: "text-accent-orange",
     },
     {
-      icon: Layers,
+      icon: IconlyLightbulb,
       title: "AI Literacy & Dev-Ops",
       desc: "Bridging the educational gap by organizing hands-on workshops and masterclasses on advanced AI architectures.",
       accentClass: "card-accent-teal",
@@ -108,7 +109,7 @@ export default function Home() {
           className="relative z-10 inline-flex items-center gap-2 rounded-full border border-foreground/10 bg-foreground/[0.04] px-4 py-1.5 mb-10 specular-container liquid-glass"
         >
           <div className="specular-shine" />
-          <Sparkles className="h-3 w-3 text-accent-orange" strokeWidth={1.5} />
+          <IconlySparkles className="h-3 w-3 text-accent-orange" />
           <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
             Gwalior Chapter · Launching 2026
           </span>
@@ -148,12 +149,12 @@ export default function Home() {
         >
           <Link href="/join" className="btn-haptic btn-primary">
             Apply to Join Chapter
-            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" strokeWidth={1.5} />
+            <IconlyArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
           </Link>
           <Link href="/events" className="btn-haptic btn-ghost specular-container">
             <div className="specular-shine" />
             Explore Events
-            <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+            <IconlyArrowRight className="h-3.5 w-3.5" />
           </Link>
         </motion.div>
       </section>
@@ -205,9 +206,7 @@ export default function Home() {
             return (
               <FadeIn key={idx} delay={idx * 0.1}>
                 <GlassCard className={`group p-8 rounded-2xl h-full ${pillar.accentClass}`}>
-                  <div className={`h-10 w-10 rounded-xl bg-foreground/[0.04] border border-foreground/[0.06] flex items-center justify-center mb-6 transition-transform duration-300 group-hover:scale-110`}>
-                    <Icon className={`h-5 w-5 ${pillar.iconColor}`} strokeWidth={1.5} />
-                  </div>
+                  <Icon className={`h-6 w-6 mb-6 transition-transform duration-300 group-hover:scale-110 ${pillar.iconColor}`} />
                   <h3 className="text-card-title font-sans mb-3 text-foreground">
                     {pillar.title}
                   </h3>
@@ -263,7 +262,7 @@ export default function Home() {
               </div>
 
               <div className="z-10">
-                <Award className="h-7 w-7 text-accent-blue mb-3" strokeWidth={1.5} />
+                <IconlyAward className="h-7 w-7 text-accent-blue mb-3" />
                 <h4 className="font-sans text-lg font-semibold tracking-tight text-foreground mb-1.5">
                   Gwalior Fort Ceramic Fusion
                 </h4>
@@ -289,9 +288,7 @@ export default function Home() {
               Gwalior Chapter unites physical cultural heritage with spatial computer vision.
             </p>
             <div className="flex items-center gap-4 mt-2 p-4 rounded-xl border border-foreground/[0.06] bg-foreground/[0.02]">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-foreground/10 bg-foreground/[0.04]">
-                <Radio className="h-4 w-4 text-accent-teal" strokeWidth={1.5} />
-              </div>
+              <IconlyRadio className="h-5 w-5 text-accent-teal" />
               <div>
                 <p className="font-sans text-xs font-semibold text-foreground">The 3D Digital Twin Initiative</p>
                 <p className="font-mono text-[9px] text-muted mt-0.5">
@@ -311,9 +308,7 @@ export default function Home() {
             <Link href="/learn" className="group block">
               <GlassCard className="rounded-2xl p-8 h-full card-accent-orange flex flex-col justify-between min-h-[200px]">
                 <div>
-                  <div className="h-10 w-10 rounded-xl bg-accent-orange/10 border border-accent-orange/20 flex items-center justify-center mb-5">
-                    <BookOpen className="h-5 w-5 text-accent-orange" strokeWidth={1.5} />
-                  </div>
+                  <IconlyBookOpen className="h-6 w-6 text-accent-orange mb-5" />
                   <h3 className="text-card-title font-sans text-foreground mb-2">Learn Hub</h3>
                   <p className="font-sans text-sm text-muted leading-relaxed">
                     Curated articles, tutorials, and resources on AI — from beginner foundations to advanced research.
@@ -321,7 +316,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-center gap-1.5 mt-6 text-xs font-semibold text-accent-orange">
                   Browse Content
-                  <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" strokeWidth={2} />
+                  <IconlyChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                 </div>
               </GlassCard>
             </Link>
@@ -330,9 +325,7 @@ export default function Home() {
             <Link href="/gallery" className="group block">
               <GlassCard className="rounded-2xl p-8 h-full card-accent-teal flex flex-col justify-between min-h-[200px]">
                 <div>
-                  <div className="h-10 w-10 rounded-xl bg-accent-teal/10 border border-accent-teal/20 flex items-center justify-center mb-5">
-                    <ImageIcon className="h-5 w-5 text-accent-teal" strokeWidth={1.5} />
-                  </div>
+                  <IconlyCamera className="h-6 w-6 text-accent-teal mb-5" />
                   <h3 className="text-card-title font-sans text-foreground mb-2">Community Gallery</h3>
                   <p className="font-sans text-sm text-muted leading-relaxed">
                     Visual record of events, projects, and the people building Gwalior&apos;s AI future.
@@ -340,7 +333,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-center gap-1.5 mt-6 text-xs font-semibold text-accent-teal">
                   View Gallery
-                  <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" strokeWidth={2} />
+                  <IconlyChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                 </div>
               </GlassCard>
             </Link>
@@ -363,7 +356,7 @@ export default function Home() {
 
             <div className="relative z-10 px-10 py-16 md:py-20">
               <span className="pill pill-muted mb-6 inline-flex">
-                <Sparkles className="h-2.5 w-2.5" strokeWidth={1.5} />
+                <IconlySparkles className="h-2.5 w-2.5" />
                 Founding Member Applications Open
               </span>
 
@@ -383,7 +376,7 @@ export default function Home() {
               <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
                 <Link href="/join" className="btn-haptic btn-orange">
                   Apply to Join
-                  <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                  <IconlyArrowRight className="h-3.5 w-3.5" />
                 </Link>
                 <Link href="/about" className="btn-haptic btn-ghost">
                   Learn More

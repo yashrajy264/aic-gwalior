@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Camera, Plus, Minus } from "lucide-react";
+import { IconlyCamera, IconlyPlus, IconlyMinus } from "@/components/layout/Iconly";
 import { GlassCard } from "@/components/layout/GlassCard";
 
 interface FAQItem {
@@ -78,7 +78,7 @@ export default function About() {
 
           <div className="lg:col-span-5">
             <GlassCard className="p-8 rounded-2xl bg-background/60 backdrop-blur-xl">
-              <Camera className="h-7 w-7 text-accent-blue mb-4" strokeWidth={1.2} />
+              <IconlyCamera className="h-7 w-7 text-accent-blue mb-4" />
               <h3 className="font-sans text-lg font-semibold tracking-wide text-foreground mb-2">Digital Heritage Initiative</h3>
               <p className="font-sans text-xs text-muted leading-relaxed">
                 By utilizing computer vision and neural graphics, we are digitizing Gwalior Fort's architectural details. We translate historic carvings and glazed tile coordinates into modern spatial computing assets and high-fidelity 3D models.
@@ -133,7 +133,7 @@ export default function About() {
                       {faq.question}
                     </span>
                     <span className="text-muted ml-4">
-                      {isOpen ? <Minus className="h-4 w-4" strokeWidth={1.2} /> : <Plus className="h-4 w-4" strokeWidth={1.2} />}
+                      {isOpen ? <IconlyMinus className="h-4 w-4" /> : <IconlyPlus className="h-4 w-4" />}
                     </span>
                   </button>
                   {isOpen && (
