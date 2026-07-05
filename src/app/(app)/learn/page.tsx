@@ -272,7 +272,7 @@ export default function Learn() {
                 </div>
                 <div>
                   <h3 className="font-sans text-lg font-semibold text-foreground mb-1.5">
-                    Raga-AI Weekly
+                    AIC Gwalior Dispatch
                   </h3>
                   <p className="font-sans text-sm text-muted leading-relaxed max-w-sm">
                     Curated AI research, local chapter updates, and build logs — every Wednesday.

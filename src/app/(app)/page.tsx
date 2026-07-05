@@ -258,7 +258,7 @@ export default function Home() {
               </div>
 
               <div className="flex justify-between items-start z-10">
-                <span className="pill pill-orange">UNESCO City of Music</span>
+                <span className="pill pill-orange">Fortress Heritage Digitization</span>
                 <span className="font-mono text-[8px] text-muted">26.22°N 78.18°E</span>
               </div>
 
@@ -279,23 +279,23 @@ export default function Home() {
             <span className="pill pill-blue w-fit">Heritage &amp; Algorithm</span>
             <h2 className="text-section font-sans font-light leading-tight">
               Where{" "}
-              <span className="font-semibold">Mian Tansen&apos;s</span>{" "}
-              legacy meets artificial neural improvisation
+              <span className="font-semibold">Gwalior&apos;s Fort</span>{" "}
+              meets modern volumetric neural graphics
             </h2>
             <p className="font-sans text-sm text-muted leading-relaxed max-w-lg">
-              Gwalior&apos;s musical roots — the Gwalior Gharana — pioneered strict mathematical
-              structures for classical improvisation. Today we view these structures as
-              pre-neural algorithmic pathways. The AI Collective Gwalior Chapter unites this
-              unique cultural symmetry with generative intelligence.
+              Gwalior Fort&apos;s historic stone architecture possesses complex geometric lattices and
+              vibrant blue-glazed tiling. Today, we digitize these architectural assets
+              using Neural Radiance Fields (NeRFs) and 3D Gaussian Splatting. The AI Collective
+              Gwalior Chapter unites physical cultural heritage with spatial computer vision.
             </p>
             <div className="flex items-center gap-4 mt-2 p-4 rounded-xl border border-foreground/[0.06] bg-foreground/[0.02]">
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-foreground/10 bg-foreground/[0.04]">
                 <Radio className="h-4 w-4 text-accent-teal" strokeWidth={1.5} />
               </div>
               <div>
-                <p className="font-sans text-xs font-semibold text-foreground">The Raga-Logic Initiative</p>
+                <p className="font-sans text-xs font-semibold text-foreground">The 3D Digital Twin Initiative</p>
                 <p className="font-mono text-[9px] text-muted mt-0.5">
-                  Local builders exploring music synthesis with custom GANs.
+                  Local builders digitizing heritage architecture using NeRFs and Gaussian Splatting.
                 </p>
               </div>
             </div>

@@ -208,13 +208,13 @@ async function seedDefaultEvents(): Promise<void> {
       createdAt: new Date("2026-07-01T10:00:00Z").toISOString()
     },
     {
-      title: "Raga-Synth: AI and Generative Music Workshop",
+      title: "Vision3D: NeRFs and Gaussian Splatting Masterclass",
       type: "Masterclass",
       date: "September 02, 2026",
       time: "2:00 PM – 5:00 PM",
-      location: "Virtual / Tansen Academy Hall",
-      description: "Exploring the mathematical models of classical ragas and coding custom audio GANs. Learn music structure translation into neural pathways.",
-      tags: ["Workshop", "Generative Audio", "Raga-Synth"],
+      location: "Virtual / IT Park Hall",
+      description: "Learn how to capture high-density point clouds of heritage sites and train 3D Gaussian Splatting models using consumer hardware.",
+      tags: ["Workshop", "Computer Vision", "3D Splatting"],
       status: "upcoming",
       createdAt: new Date("2026-07-02T10:00:00Z").toISOString()
     },
@@ -250,31 +250,29 @@ async function seedDefaultEvents(): Promise<void> {
 async function seedDefaultArticles(): Promise<void> {
   const defaults: Omit<Article, "id">[] = [
     {
-      slug: "raga-logic-and-generative-audio",
+      slug: "gwalior-fort-3d-nerfs",
       category: "research",
-      title: "Raga-Logic: How Classical Indian Music Maps to Neural Audio Synthesis",
-      excerpt: "Exploring the mathematical structures of Hindustani ragas as pre-neural algorithmic pathways — and how we built a GAN that improvises in Bhairavi.",
+      title: "NeRF-ing Gwalior Fort: Digitizing Cultural Heritage via Neural Radiance Fields",
+      excerpt: "How we captured 10,000 high-resolution images of the Man Mandir Palace and trained a NeRF model to reconstruct the intricate stone lattices in 3D.",
       readTime: 12,
       date: "Jul 01, 2026",
-      tags: ["Generative Audio", "GAN", "Music AI"],
+      tags: ["Computer Vision", "NeRF", "3D Reconstruction"],
       accent: "card-accent-orange",
-      iconName: "Mic2",
+      iconName: "Code2",
       featured: true,
-      content: `Gwalior is globally recognized as a UNESCO City of Music, home to Mian Tansen and the historic Gwalior Gharana. But underneath the ragas lies a deep mathematical framework of improvisation that mirrors neural networks.
+      content: `Gwalior Fort is a marvel of medieval architecture, adorned with blue-glazed tiles and intricate stone lattices. In our latest project, we built a digital twin of the Man Mandir Palace using Neural Radiance Fields (NeRFs) and 3D Gaussian Splatting.
 
-## The Structure of a Raga
+## The Challenge of Intricate Lattices
 
-A raga is not just a scale; it is a framework for creation. It has strict rules for ascending (Arohana) and descending (Avarohana), dominant notes (Vadi and Samvadi), and microtonal inflections (Shrutis). Historically, these rule-based improvisations were memorized and generated on the fly. 
+Capturing the depth of Gwalior's stone-carved lattices (Jali) using traditional photogrammetry fails because of complex occlusions and transparent background holes. Neural Radiance Fields solve this by representing the scene as a continuous volumetric function, optimized directly from 2D photographs.
 
-In our latest project, we mapped these constraints to Generative Adversarial Networks (GANs). By translating raga rules into reward functions, we trained an audio model to improvise microtonal violin and sitar lines that strictly adhere to Raga Bhairavi.
+We collected a dataset of 10,000 high-resolution images spanning different lighting conditions to train a model that reconstructs the entire fort courtyard with sub-millimeter accuracy.
 
-> "Improvisation is not random. It is search within a highly constrained mathematical space. Our goal is to program AI to understand this structure."
+> "Volumetric neural rendering allows us to capture the physics of light passing through stone carvings. It bridges history with modern graphics computing."
 
 ## Training the Model
 
-Traditional MIDI models fail with Indian classical music because of the slide (Meend) between notes. To solve this, we moved away from note-based representations to direct waveform synthesis. Using PyTorch, we constructed a model that predicts microtonal pitches and continuous frequency transitions.
-
-The results are stunning. The model improvises music that sounds organically human, honoring the Gwalior legacy while demonstrating the flexibility of neural audio models.`,
+Using PyTorch and Nerfstudio, we optimized a model that maps 3D coordinates to color and density. The resulting digital twin can be explored in real-time, preserving Gwalior's heritage for future generations.`,
       createdAt: new Date("2026-07-01T12:00:00Z").toISOString()
     },
     {

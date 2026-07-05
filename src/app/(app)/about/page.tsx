@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Music, Plus, Minus } from "lucide-react";
+import { Camera, Plus, Minus } from "lucide-react";
 import { GlassCard } from "@/components/layout/GlassCard";
 
 interface FAQItem {
@@ -38,8 +38,8 @@ export default function About() {
       answer: "We welcome developers, ML researchers, designers, founders, and students from Gwalior and surrounding regions. Whether you are building complex LLM tools or exploring AI application integration, there is a track for you.",
     },
     {
-      question: "What is the 'Raga-Logic' Initiative?",
-      answer: "It is a research framework unique to our Gwalior chapter. We explore the mathematical rules of Indian classical music (specifically from the historic Gwalior Gharana) as deterministic datasets, testing music generation models, transformers, and GANs on structured raga parameters.",
+      question: "What is the '3D Digital Twin' Initiative?",
+      answer: "It is a research framework unique to our Gwalior chapter. We capture high-density photographs of Gwalior Fort's historical structures to train 3D Neural Radiance Fields (NeRFs) and Gaussian Splatting representations, making heritage preservation accessible via spatial computer vision.",
     },
     {
       question: "Is there a fee to attend meetups or workshops?",
@@ -78,10 +78,10 @@ export default function About() {
 
           <div className="lg:col-span-5">
             <GlassCard className="p-8 rounded-2xl bg-background/60 backdrop-blur-xl">
-              <Music className="h-7 w-7 text-accent-blue mb-4" strokeWidth={1.2} />
-              <h3 className="font-sans text-lg font-semibold tracking-wide text-foreground mb-2">City of Music Connection</h3>
+              <Camera className="h-7 w-7 text-accent-blue mb-4" strokeWidth={1.2} />
+              <h3 className="font-sans text-lg font-semibold tracking-wide text-foreground mb-2">Digital Heritage Initiative</h3>
               <p className="font-sans text-xs text-muted leading-relaxed">
-                As the birthplace of Mian Tansen and a UNESCO designated City of Music, Gwalior possesses an artistic heritage rooted in complex pattern generation. We translate these historical improvisational algorithms into the modern language of neural computing.
+                By utilizing computer vision and neural graphics, we are digitizing Gwalior Fort's architectural details. We translate historic carvings and glazed tile coordinates into modern spatial computing assets and high-fidelity 3D models.
               </p>
             </GlassCard>
           </div>

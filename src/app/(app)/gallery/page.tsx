@@ -32,12 +32,12 @@ const galleryItems: GalleryItem[] = [
   {
     id: 2,
     category: "heritage",
-    title: "Sitar GAN Performance",
-    description: "Testing neural audio translation under the classical structures of the Gwalior Gharana.",
+    title: "3D Gaussian Splatting Scan",
+    description: "Neural graphics rendering capture of the Man Mandir Palace courtyard stone lattice.",
     date: "September 02, 2026",
-    location: "Tansen Academy Hall",
+    location: "Gwalior Fort",
     gradient: "from-accent-blue/40 via-indigo-600/20 to-transparent",
-    Icon: Music,
+    Icon: Sparkles,
     aspectRatio: "aspect-square",
   },
   {

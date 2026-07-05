@@ -76,7 +76,7 @@ export default function Events() {
             </h1>
           </div>
           <p className="font-sans text-sm text-muted max-w-xs leading-relaxed md:text-right">
-            From technical deep-dives and generative music sprints to launch mixers — our events drive AI excellence in Gwalior.
+            From technical deep-dives and neural graphics hackathons to launch mixers — our events drive AI excellence in Gwalior.
           </p>
         </motion.div>
 
